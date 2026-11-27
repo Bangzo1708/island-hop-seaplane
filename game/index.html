@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Island Hop — Seaplane Mail Run</title>
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #0b1626; }
+  #stage { position: relative; width: 100vw; height: 100vh; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  #gl { z-index: 0; }
+  #hud { z-index: 1; pointer-events: none; }
+  .overlay {
+    position: absolute; inset: 0; z-index: 2;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; color: #fff; font-family: "Segoe UI", system-ui, sans-serif;
+    background: linear-gradient(180deg, rgba(8,18,38,0.25) 0%, rgba(8,18,38,0.55) 100%);
+  }
+  .overlay.hidden { display: none; }
+  .overlay h1 {
+    margin: 0 0 8px; font-size: 64px; letter-spacing: 4px; color: #ffd98a;
+    text-shadow: 0 3px 18px rgba(0,0,0,0.7), 0 0 42px rgba(255,170,60,0.45);
+  }
+  .overlay h2 { margin: 0 0 18px; font-size: 22px; font-weight: 400; color: #e8f2ff; text-shadow: 0 2px 10px rgba(0,0,0,0.8); }
+  .overlay p { margin: 6px 0; font-size: 16px; color: #dfe9f5; text-shadow: 0 2px 8px rgba(0,0,0,0.8); max-width: 640px; line-height: 1.5; }
+  .overlay .keys { margin-top: 20px; font-size: 14px; color: #ffe9bd; background: rgba(8,14,24,0.55); border: 1px solid rgba(255,190,90,0.55); border-radius: 10px; padding: 12px 20px; }
+  .overlay .cta { margin-top: 22px; font-size: 20px; font-weight: 700; color: #1a1206; background: #ffbe5a; border-radius: 999px; padding: 12px 34px; box-shadow: 0 4px 24px rgba(255,170,60,0.5); }
+  #end h1 { font-size: 48px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="gl"></canvas>
+  <canvas id="hud"></canvas>
+  <div id="menu" class="overlay">
+    <h1>ISLAND HOP</h1>
+    <h2>Seaplane Mail Run — a golden-hour flight over the archipelago</h2>
+    <p>Fly the yellow seaplane through the golden rings, then set her down
+       gently — on the Turtle Bay strip or on the lagoon by the dock — to
+       deliver the mail. Three legs, one sunset. Watch your fuel: throttle
+       discipline pays, and a hard landing costs you the plane.</p>
+    <p class="keys">W / S — pitch &nbsp;·&nbsp; A / D — bank &nbsp;·&nbsp; Shift — throttle up &nbsp;·&nbsp; Ctrl — throttle down<br>
+       Space — brake &nbsp;·&nbsp; C — chase / cockpit camera &nbsp;·&nbsp; R — reset &nbsp;·&nbsp; P — pause &nbsp;·&nbsp; M — mute</p>
+    <div class="cta">Click or press Enter to fly</div>
+  </div>
+  <div id="end" class="overlay hidden">
+    <h1 id="end-title">All mail delivered!</h1>
+    <h2 id="end-text"></h2>
+    <div class="cta">Press R to fly again</div>
+  </div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
