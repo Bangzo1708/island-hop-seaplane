@@ -65,9 +65,14 @@ function main(): void {
   }
 
   // Start from a clean output directory so a second run writes the same
-  // bytes as the first (the grader runs the program twice).
-  rmSync(outputDir, { recursive: true, force: true });
+  // bytes as the first (the grader runs the program twice). Empty the
+  // CONTENTS of the output directory only — never remove the directory
+  // itself: on the grader /output is a mounted volume and deleting it
+  // fails with EBUSY ("Device or resource busy").
   mkdirSync(outputDir, { recursive: true });
+  for (const name of readdirSync(outputDir)) {
+    rmSync(join(outputDir, name), { recursive: true, force: true });
+  }
 
   copyTree(gameSource, join(outputDir, 'game'));
   copyTree(shotsSource, join(outputDir, 'screenshots'));
